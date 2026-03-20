@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpsView — Operations Dashboard</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=neue-machina@400,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="2" width="9" height="9" rx="1.5" fill="#FF6233"/>
+        <rect x="13" y="2" width="9" height="9" rx="1.5" fill="rgba(255,255,255,0.35)"/>
+        <rect x="2" y="13" width="9" height="9" rx="1.5" fill="rgba(255,255,255,0.35)"/>
+        <rect x="13" y="13" width="9" height="9" rx="1.5" fill="rgba(255,255,255,0.6)"/>
+      </svg>
+      <span class="brand-name">OpsView</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-view="analytics">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/></svg>
+        Analytics
+      </a>
+      <a href="#" class="nav-item" data-view="reports">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v6a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+        Reports
+      </a>
+      <a href="#" class="nav-item" data-view="settings">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-label">Data Sources</div>
+
+    <div class="source-status-list" id="sourceStatusList">
+      <div class="source-row skeleton"><div class="source-dot loading"></div><div class="source-info"><span class="source-name">Revenue · Stripe</span><span class="source-ts">Connecting…</span></div><span class="source-badge loading">—</span></div>
+      <div class="source-row skeleton"><div class="source-dot loading"></div><div class="source-info"><span class="source-name">Support · Zendesk</span><span class="source-ts">Connecting…</span></div><span class="source-badge loading">—</span></div>
+      <div class="source-row skeleton"><div class="source-dot loading"></div><div class="source-info"><span class="source-name">Marketing · HubSpot</span><span class="source-ts">Connecting…</span></div><span class="source-badge loading">—</span></div>
+      <div class="source-row skeleton"><div class="source-dot loading"></div><div class="source-info"><span class="source-name">Ops · PagerDuty</span><span class="source-ts">Connecting…</span></div><span class="source-badge loading">—</span></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-label">v1.4.0 · 4 integrations</div>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════ MAIN ══════════════════════════════ -->
+  <main class="main">
+
+    <!-- Shared header -->
+    <header class="main-header">
+      <div class="header-left">
+        <h1 class="page-title" id="pageTitle">Operations Dashboard</h1>
+        <p class="page-subtitle" id="pageSubtitle">Real-time aggregated KPIs across all connected systems</p>
+      </div>
+      <div class="header-right">
+        <div class="sync-status-wrap">
+          <span class="sync-dot" id="syncDot"></span>
+          <span class="sync-status-text" id="syncStatusText">—</span>
+        </div>
+        <div class="sync-controls">
+          <select class="sync-select" id="syncIntervalSelect">
+            <option value="30">Auto-sync: 30s</option>
+            <option value="60">Auto-sync: 1 min</option>
+            <option value="300">Auto-sync: 5 min</option>
+            <option value="900">Auto-sync: 15 min</option>
+            <option value="0">Manual sync</option>
+          </select>
+          <button class="sync-now-btn" id="syncNowBtn" title="Sync now">
+            <svg id="syncIcon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+        <button class="export-btn" onclick="window.open('/report','_blank')">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          Export Report
+        </button>
+      </div>
+    </header>
+
+    <!-- ── VIEW: Dashboard ── -->
+    <div id="view-dashboard" class="view active">
+
+      <section class="kpi-grid">
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon-orange"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/></svg></div>
+          <div class="kpi-body"><div class="kpi-label">Monthly Recurring Revenue</div><div class="kpi-value" id="mrr-val">—</div><div class="kpi-delta" id="mrr-delta"></div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon-navy"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg></div>
+          <div class="kpi-body"><div class="kpi-label">Open Support Tickets</div><div class="kpi-value" id="tickets-val">—</div><div class="kpi-delta" id="tickets-delta"></div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon-orange"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/><path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/></svg></div>
+          <div class="kpi-body"><div class="kpi-label">Conversion Rate</div><div class="kpi-value" id="conv-val">—</div><div class="kpi-delta" id="conv-delta"></div></div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-icon kpi-icon-navy"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></div>
+          <div class="kpi-body"><div class="kpi-label">Platform Uptime</div><div class="kpi-value" id="uptime-val">—</div><div class="kpi-delta" id="uptime-delta"></div></div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Revenue Trend</h3><p class="chart-subtitle">12-month monthly recurring revenue</p></div>
+            <div class="chart-badge chart-badge-ember">Stripe</div>
+          </div>
+          <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Tickets by Category</h3><p class="chart-subtitle">Open ticket distribution</p></div>
+            <div class="chart-badge chart-badge-navy">Zendesk</div>
+          </div>
+          <div class="chart-wrap chart-wrap-donut">
+            <canvas id="supportChart"></canvas>
+            <div class="donut-center"><span class="donut-num" id="donutTotal">—</span><span class="donut-lbl">total</span></div>
+          </div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </section>
+
+      <section class="charts-row charts-row-single">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Marketing Funnel</h3><p class="chart-subtitle">Sessions → Leads → Demos → Closed with stage conversion</p></div>
+            <div class="chart-badge chart-badge-ember">HubSpot</div>
+          </div>
+          <div class="chart-wrap chart-wrap-funnel"><canvas id="funnelChart"></canvas></div>
+        </div>
+      </section>
+
+    </div><!-- /view-dashboard -->
+
+    <!-- ── VIEW: Analytics ── -->
+    <div id="view-analytics" class="view">
+
+      <section class="kpi-grid kpi-grid-6">
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">Annual Run Rate</div><div class="kpi-value" id="arr-val">—</div></div>
+        </div>
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">Churn Rate</div><div class="kpi-value" id="churn-val">—</div></div>
+        </div>
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">CSAT Score</div><div class="kpi-value" id="csat-val">—</div></div>
+        </div>
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">Cust. Acq. Cost</div><div class="kpi-value" id="cac-val">—</div></div>
+        </div>
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">MTTR (hrs)</div><div class="kpi-value" id="mttr-val">—</div></div>
+        </div>
+        <div class="kpi-tile kpi-tile-sm">
+          <div class="kpi-body"><div class="kpi-label">Incidents MTD</div><div class="kpi-value" id="incidents-val">—</div></div>
+        </div>
+      </section>
+
+      <section class="charts-row charts-row-single">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Top Traffic Sources</h3><p class="chart-subtitle">Session volume by acquisition channel</p></div>
+            <div class="chart-badge chart-badge-ember">HubSpot</div>
+          </div>
+          <div class="sources-table-wrap">
+            <table class="sources-table" id="sourcesTable">
+              <thead><tr><th>Channel</th><th>Sessions</th><th>Share</th><th></th></tr></thead>
+              <tbody id="sourcesTableBody">
+                <tr><td colspan="4" class="table-empty">Waiting for data…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Support Breakdown</h3><p class="chart-subtitle">Ticket counts by category</p></div>
+            <div class="chart-badge chart-badge-navy">Zendesk</div>
+          </div>
+          <div class="analytics-stat-grid" id="supportBreakdown">—</div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><h3 class="chart-title">Ops Health</h3><p class="chart-subtitle">Infrastructure KPIs at a glance</p></div>
+            <div class="chart-badge chart-badge-navy">PagerDuty</div>
+          </div>
+          <div class="analytics-stat-grid" id="opsBreakdown">—</div>
+        </div>
+      </section>
+
+    </div><!-- /view-analytics -->
+
+    <!-- ── VIEW: Reports ── -->
+    <div id="view-reports" class="view">
+      <div class="reports-layout">
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div>
+              <h3 class="report-card-title">Monthly Operations Report</h3>
+              <p class="report-card-sub">All KPIs from Stripe, Zendesk, HubSpot, and PagerDuty — formatted as a print-ready one-pager.</p>
+            </div>
+            <button class="export-btn" onclick="window.open('/report','_blank')">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              Generate Now
+            </button>
+          </div>
+          <div class="report-includes">
+            <div class="report-includes-label">Includes</div>
+            <ul class="report-includes-list">
+              <li>Executive KPI summary (MRR, tickets, conversion, uptime)</li>
+              <li>Revenue breakdown with ARR projection and churn rate</li>
+              <li>Support ticket distribution and CSAT score</li>
+              <li>Marketing funnel with stage-by-stage conversion rates</li>
+              <li>Infrastructure health — SLA compliance, incidents, MTTR</li>
+            </ul>
+          </div>
+          <div class="report-hint">
+            Opens in a new tab. Use your browser's <strong>Print</strong> dialog (Cmd/Ctrl + P) to save as PDF.
+          </div>
+        </div>
+
+        <div class="report-card">
+          <div class="report-card-header">
+            <div>
+              <h3 class="report-card-title">Scheduled Delivery</h3>
+              <p class="report-card-sub">Configure automatic report distribution to your team.</p>
+            </div>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </div>
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-item-info">
+                <span class="schedule-name">Weekly Ops Digest</span>
+                <span class="schedule-meta">Every Monday · 9:00 AM · team@company.com</span>
+              </div>
+              <span class="schedule-badge schedule-inactive">Inactive</span>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-item-info">
+                <span class="schedule-name">Monthly Board Summary</span>
+                <span class="schedule-meta">1st of month · 8:00 AM · leadership@company.com</span>
+              </div>
+              <span class="schedule-badge schedule-inactive">Inactive</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /view-reports -->
+
+    <!-- ── VIEW: Settings ── -->
+    <div id="view-settings" class="view">
+      <form id="settingsForm" class="settings-form" onsubmit="saveSettings(event)">
+
+        <div class="settings-save-bar">
+          <span class="settings-save-hint" id="settingsSaveHint"></span>
+          <button type="submit" class="save-btn" id="saveBtn">Save Changes</button>
+        </div>
+
+        <div class="settings-explainer">
+          <div class="settings-explainer-row">
+            <div class="settings-explainer-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>The dashboard runs on demo data by default.</strong> All the numbers you see — MRR, tickets, uptime — are made up to look realistic.</div>
+            </div>
+            <div class="settings-explainer-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Type your real numbers below.</strong> Each field maps directly to a metric on the dashboard. You don't need to fill everything — just the ones that matter to you.</div>
+            </div>
+            <div class="settings-explainer-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Hit Save, then Sync.</strong> The dashboard will update to show your figures. A small ±7% fluctuation is kept on so the numbers feel live.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <div class="settings-section-badge badge-ember">Stripe</div>
+            <h3 class="settings-section-title">Revenue</h3>
+          </div>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="s-mrr">Monthly Revenue ($)</label>
+              <div class="field-hint">Your MRR — e.g. 128000 for $128k/month</div>
+              <input class="field-input" type="number" id="s-mrr" name="mrr" min="0" step="100" placeholder="128000">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-churn">Monthly Churn Rate (%)</label>
+              <div class="field-hint">% of customers who cancel each month</div>
+              <input class="field-input" type="number" id="s-churn" name="churn_rate" min="0" max="100" step="0.1" placeholder="3.2">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-new-cust">New Customers / Month</label>
+              <div class="field-hint">How many new customers sign up monthly</div>
+              <input class="field-input" type="number" id="s-new-cust" name="new_customers" min="0" step="1" placeholder="47">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-ret-cust">Active Returning Customers</label>
+              <div class="field-hint">Total customers who renewed or reordered</div>
+              <input class="field-input" type="number" id="s-ret-cust" name="returning_customers" min="0" step="1" placeholder="312">
+            </div>
+          </div>
+        </div>
+
+        <!-- Support -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <div class="settings-section-badge badge-navy">Zendesk</div>
+            <h3 class="settings-section-title">Support</h3>
+          </div>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="s-t-billing">Open Billing Tickets</label>
+              <div class="field-hint">Tickets about invoices, payments, refunds</div>
+              <input class="field-input" type="number" id="s-t-billing" name="tickets_billing" min="0" step="1" placeholder="12">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-t-tech">Open Technical Tickets</label>
+              <div class="field-hint">Bugs, outages, integration issues</div>
+              <input class="field-input" type="number" id="s-t-tech" name="tickets_technical" min="0" step="1" placeholder="15">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-t-onboard">Open Onboarding Tickets</label>
+              <div class="field-hint">New customer setup and how-to questions</div>
+              <input class="field-input" type="number" id="s-t-onboard" name="tickets_onboarding" min="0" step="1" placeholder="5">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-t-other">Other Open Tickets</label>
+              <div class="field-hint">Everything else</div>
+              <input class="field-input" type="number" id="s-t-other" name="tickets_other" min="0" step="1" placeholder="7">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-resolution">Avg Time to Resolve (hours)</label>
+              <div class="field-hint">How long it typically takes to close a ticket</div>
+              <input class="field-input" type="number" id="s-resolution" name="avg_resolution_hours" min="0" step="0.1" placeholder="6.2">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-csat">Customer Satisfaction Score</label>
+              <div class="field-hint">Average rating out of 5.0</div>
+              <input class="field-input" type="number" id="s-csat" name="csat_score" min="0" max="5" step="0.1" placeholder="4.3">
+            </div>
+          </div>
+        </div>
+
+        <!-- Marketing -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <div class="settings-section-badge badge-ember">HubSpot</div>
+            <h3 class="settings-section-title">Marketing</h3>
+          </div>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="s-sessions">Website Visits / Month</label>
+              <div class="field-hint">Total sessions across all pages</div>
+              <input class="field-input" type="number" id="s-sessions" name="sessions" min="0" step="100" placeholder="8400">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-leads">Leads Generated / Month</label>
+              <div class="field-hint">Form fills, sign-ups, or contact requests</div>
+              <input class="field-input" type="number" id="s-leads" name="leads" min="0" step="10" placeholder="620">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-demos">Demo Calls / Month</label>
+              <div class="field-hint">Sales demos or discovery calls booked</div>
+              <input class="field-input" type="number" id="s-demos" name="demos" min="0" step="1" placeholder="89">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-closed">Deals Closed / Month</label>
+              <div class="field-hint">How many demos convert to paying customers</div>
+              <input class="field-input" type="number" id="s-closed" name="closed" min="0" step="1" placeholder="23">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-cac">Cost to Acquire a Customer ($)</label>
+              <div class="field-hint">Total marketing spend ÷ new customers</div>
+              <input class="field-input" type="number" id="s-cac" name="cac" min="0" step="10" placeholder="312">
+            </div>
+          </div>
+        </div>
+
+        <!-- Infrastructure -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <div class="settings-section-badge badge-navy">PagerDuty</div>
+            <h3 class="settings-section-title">Infrastructure</h3>
+          </div>
+          <div class="settings-grid">
+            <div class="field-group">
+              <label class="field-label" for="s-sla">SLA Compliance (%)</label>
+              <div class="field-hint">% of support tickets resolved within your SLA window</div>
+              <input class="field-input" type="number" id="s-sla" name="sla_compliance_pct" min="0" max="100" step="0.1" placeholder="96.4">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-uptime">Platform Uptime (%)</label>
+              <div class="field-hint">% of time your product is up and running — e.g. 99.9</div>
+              <input class="field-input" type="number" id="s-uptime" name="uptime_pct" min="0" max="100" step="0.001" placeholder="99.87">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-incidents">Incidents This Month</label>
+              <div class="field-hint">Outages or critical bugs that required a response</div>
+              <input class="field-input" type="number" id="s-incidents" name="incidents_mtd" min="0" step="1" placeholder="3">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="s-mttr">Avg Time to Fix an Incident (hrs)</label>
+              <div class="field-hint">From alert triggered to issue resolved</div>
+              <input class="field-input" type="number" id="s-mttr" name="mttr_hours" min="0" step="0.1" placeholder="1.8">
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div><!-- /view-settings -->
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

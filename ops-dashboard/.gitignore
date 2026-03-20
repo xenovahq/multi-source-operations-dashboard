@@ -1,0 +1,15 @@
+node_modules/
+data.json
+
+# Environment files — never commit secrets
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
